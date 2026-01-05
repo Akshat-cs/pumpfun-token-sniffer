@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pump.fun Scam Token Checker</title>
+    <link
+      rel="stylesheet"
+      href="{% if base_path %}{{ base_path }}/{% endif %}static/css/style.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🔍 Solana Scam Token Checker</h1>
+        <p class="subtitle">Detect suspicious token behavior on Pump.fun</p>
+      </header>
+
+      <div class="card">
+        <div class="input-section">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <label for="tokenAddress" style="margin-bottom: 0;">Pump.fun Token Address</label>
+            <div id="checkCounter" style="color: var(--text-secondary); font-size: 0.9rem; font-weight: 500;">
+              Loading...
+            </div>
+          </div>
+          <input
+            type="text"
+            id="tokenAddress"
+            placeholder="3Fymji2JPhhbKuCzNPKEyjdEuF9cyFuQ8HksyjRGpump"
+            class="input-field"
+          />
+          <div
+            style="
+              color: var(--text-secondary);
+              font-size: 0.85rem;
+              margin-top: 4px;
+              margin-bottom: 8px;
+            "
+          ></div>
+
+          <div style="position: relative">
+            <button id="checkButton" class="btn-primary">
+              <span
+                class="btn-progress"
+                id="btnProgress"
+                style="width: 0%"
+              ></span>
+              <span class="btn-content">
+                <span class="btn-text">Check Token</span>
+                <span class="btn-loader" style="display: none">
+                  <span class="hourglass-icon">⏳</span>
+                  <span>Checking...</span>
+                </span>
+              </span>
+            </button>
+            <button id="cancelButton" class="cancel-btn" style="display: none">
+              Cancel
+            </button>
+          </div>
+        </div>
+
+        <div id="resultSection" class="result-section" style="display: none">
+          <div id="resultContent"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 24px;">
+        <h2 style="margin: 0 0 20px 0; color: var(--text-primary); font-size: 1.3rem;">Recent 5 Pump.fun Tokens Checked</h2>
+        <div id="recentTokensTable" style="overflow-x: auto;">
+          <div style="text-align: center; padding: 40px; color: var(--text-secondary);">
+            Loading recent tokens...
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <p>
+          Powered by
+          <a
+            href="https://docs.bitquery.io/docs/blockchain/Solana/Pumpfun/Pump-Fun-API?utm_source=pumpfun-sniffer&utm_medium=website&utm_campaign=pumpfun_sniffer_tool"
+            target="_blank"
+            >Bitquery</a
+          >
+        </p>
+      </footer>
+    </div>
+
+    <!-- Modal for limit reached -->
+    <div id="limitModal" class="modal-overlay" style="display: none;">
+      <div class="modal-content">
+        <button class="modal-close" id="modalClose">&times;</button>
+        <div class="modal-icon">
+          <div class="modal-icon-box">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <h2 class="modal-title">Unlock Unlimited Analysis</h2>
+        <p class="modal-description">
+          You've used all 3 free checks! Sign up for Bitquery IDE to access powerful blockchain data APIs across 20+ chains and continue analyzing wallets.
+        </p>
+        <div class="modal-benefits">
+          <h3 class="modal-benefits-title">What you'll get:</h3>
+          <ul class="modal-benefits-list">
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Access to 20+ blockchain networks
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Real-time blockchain data APIs
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Advanced query capabilities
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Comprehensive analytics tools
+            </li>
+          </ul>
+        </div>
+        <a
+          href="https://account.bitquery.io/auth/signup?redirect_to=https%3A%2F%2Fide.bitquery.io%2F&utm_source=pumpfun-sniffer&utm_medium=website&utm_campaign=pumpfun_sniffer_tool"
+          target="_blank"
+          class="modal-button"
+          id="signupButton"
+        >
+          Sign Up on Bitquery IDE
+        </a>
+      </div>
+    </div>
+
+    <script>
+      // Set base path for API calls - auto-detect if not set
+      (function() {
+        const serverBasePath = '{{ base_path }}';
+        if (serverBasePath && serverBasePath.trim() !== '') {
+          window.APP_BASE_PATH = serverBasePath;
+        } else {
+          // Auto-detect from current location
+          const path = window.location.pathname;
+          if (path.includes('/pumpfun-token-sniffer')) {
+            window.APP_BASE_PATH = '/pumpfun-token-sniffer';
+          } else {
+            const parts = path.split('/').filter(p => p);
+            window.APP_BASE_PATH = parts.length > 0 ? '/' + parts[0] : '';
+          }
+        }
+      })();
+    </script>
+    <script src="{% if base_path %}{{ base_path }}/{% endif %}static/js/app.js"></script>
+  </body>
+</html>
